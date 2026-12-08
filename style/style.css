@@ -1,0 +1,206 @@
+/* 폰트 무조건 위에 */
+@font-face { font-family: "Wanted Sans"; src: url("../font/WantedSansVariable.woff2") format("woff2-variations"); font-weight: 400 1000; font-display: swap; }
+
+/* 1920 x 1080 기준, 창 크기 맞춰서 비율대로 */
+/* 소리는 버밀리언, 정보는 에메랄드 */
+:root { --s: min(calc(100vw / 1920), calc(100vh / 1080)); --x: var(--s); --y: var(--s); --bg: #030906; --paper: #e7eee9; --sound: #fe5e42; --info: #3dcd9c; --mint: #d0f3e3; --dim: #9db9b6; --card: #0a1612; --press: cubic-bezier(0.23, 1, 0.32, 1); --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); --calm: cubic-bezier(0.22, 1, 0.36, 1); --spring: cubic-bezier(0.34, 1.36, 0.64, 1); }
+body { font-family: "Wanted Sans", sans-serif; color: var(--paper); background-color: var(--bg); -webkit-font-smoothing: antialiased; }
+::selection { background-color: var(--sound); color: var(--bg); }
+
+.ink { position: absolute; width: 0; height: 0; }
+
+/* 앞면 */
+.poster { position: absolute; top: 0; left: 0; z-index: 2; width: 100vw; height: 100vh; overflow: hidden; background-color: var(--bg); }
+.stage { position: absolute; left: calc((100vw - 1920 * var(--s)) / 2); top: calc((100vh - 1080 * var(--s)) / 2); width: calc(1920 * var(--s)); height: calc(1080 * var(--s)); }
+.stage > * { position: absolute; }
+
+/* 에메랄드 빛 두 개 */
+.floor { left: calc(-480 * var(--x)); top: calc(754 * var(--y)); width: calc(1820 * var(--x)); height: calc(812 * var(--y)); border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 205, 156, 0.82) 0%, rgba(35, 147, 111, 0.64) 22%, rgba(18, 88, 67, 0.36) 50%, rgba(11, 53, 41, 0.14) 78%, rgba(11, 53, 41, 0) 100%); pointer-events: none; }
+.aura { left: calc(1148 * var(--x)); top: calc(-268.6 * var(--y)); width: calc(1280 * var(--x)); height: calc(1024 * var(--y)); border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 205, 156, 0.44) 0%, rgba(30, 130, 99, 0.26) 30%, rgba(14, 70, 54, 0.1) 65%, rgba(14, 70, 54, 0) 100%); pointer-events: none; }
+
+/* 쉼표 자리랑 밝기는 js에서 */
+.field { left: 0; top: 0; width: calc(1296 * var(--x)); height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(1200 * var(--x)), transparent calc(1290 * var(--x))); mask-image: linear-gradient(90deg, #000 calc(1200 * var(--x)), transparent calc(1290 * var(--x))); }
+.comma { position: absolute; left: calc(var(--cx) * var(--x)); top: calc(var(--cy) * var(--y)); width: calc(66 * var(--x)); height: calc(89.2 * var(--y)); background: url("../img/comma.svg") center / 100% 100% no-repeat; opacity: var(--a); animation: wave 2.4s ease-in-out infinite; }
+
+@keyframes wave {
+  0%, 46%, 100% { opacity: var(--a); }
+  16% { opacity: calc(var(--a) * 2.5); }
+}
+
+.halo { left: calc(692.3 * var(--x)); top: calc(472.8 * var(--y)); width: calc(600 * var(--x)); height: calc(410 * var(--y)); border-radius: 50%; background-color: #e4452d; opacity: 0.23; filter: blur(calc(72 * var(--x))); pointer-events: none; transition: margin 0.9s var(--press); }
+
+/* 파형, 헤드셋 근처나 재생 중에만 보이게 */
+.ripples { left: calc(992 * var(--x)); top: calc(668 * var(--y)); width: 0; height: 0; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+.ripple { position: absolute; left: calc(-170 * var(--x)); top: calc(-170 * var(--x)); width: calc(340 * var(--x)); height: calc(340 * var(--x)); border: calc(3 * var(--x)) solid var(--sound); border-radius: 50%; opacity: 0; filter: blur(calc(1.5 * var(--x))); animation: spread 2.4s linear infinite; }
+body.is-near .ripples, body.is-playing .ripples { opacity: 1; }
+
+@keyframes spread {
+  0% { transform: scale(0.55); opacity: 0; }
+  15% { opacity: 0.5; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+
+/* 헤드셋 2.4초 박동 */
+.headset { left: calc(832.7 * var(--x)); top: calc(559.8 * var(--y)); width: calc(319.3 * var(--x)); height: calc(216 * var(--y)); overflow: visible; opacity: 0.95; filter: blur(calc(3 * var(--x))); pointer-events: none; animation: beat 2.4s ease-in-out infinite; }
+.headset.glow { opacity: 0.66; filter: blur(calc(26 * var(--x))); transition: margin 0.9s var(--press); }
+
+@keyframes beat {
+  0%, 34%, 100% { transform: scale(1); }
+  10% { transform: scale(1.04); }
+}
+
+.title { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.art { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Daslb3n 윤곽선만 */
+.name { font-family: "Wanted Sans", sans-serif; font-weight: 940; font-size: 224.4px; letter-spacing: 9.7px; }
+.name-line { fill: none; stroke: var(--paper); stroke-width: 6; stroke-linejoin: round; }
+
+/* 이름 선 먼저 그려짐 dasharray */
+.s11 .name-line { animation: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+
+@keyframes draw {
+  from { stroke-dasharray: 1500; stroke-dashoffset: 1500; }
+  to { stroke-dasharray: 1500; stroke-dashoffset: 0; }
+}
+
+/* 제목 세 줄 0.15초씩 늦게 */
+.rows { pointer-events: all; cursor: pointer; }
+.hit { fill: transparent; }
+.row-1 { fill: var(--paper); }
+.row-2 { fill: var(--sound); }
+.s11 .row { animation: rise 0.8s var(--calm) backwards; }
+.s11 .row-1 { animation-delay: 1.2s; }
+.s11 .row-2 { animation-delay: 1.35s; }
+.s11 .row-3 { animation-delay: 1.5s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(48px); }
+}
+
+/* 칼선 박동이랑 같이 벌어지게 */
+.knife { transition: transform 0.7s var(--spring); }
+.blade { transform-box: fill-box; transform-origin: center; }
+.s12 .blade { animation: slit 2.4s ease-in-out infinite; }
+
+@keyframes slit {
+  0%, 34%, 100% { transform: scaleY(1); }
+  10% { transform: scaleY(1.8); }
+}
+
+/* 글자 파도, PARTY는 조금만 */
+.ch { --hop: -22px; }
+.row-3 .ch { --hop: -8px; }
+.rows.is-wave .ch { animation: hop-letter 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+
+@keyframes hop-letter {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(var(--hop)); }
+}
+
+/* 티켓 카드 뒤집기 perspective */
+.ticket { left: calc(1296 * var(--x)); top: calc(96 * var(--y)); width: calc(528 * var(--x)); height: calc(268 * var(--y)); padding: 0; border: 0; background: none; cursor: pointer; perspective: calc(1400 * var(--x)); }
+.ticket:focus-visible { outline: 2px solid var(--mint); outline-offset: calc(6 * var(--x)); border-radius: calc(16 * var(--x)); }
+.ticket-card { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1s var(--calm); }
+.ticket-front, .ticket-back { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; overflow: visible; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.ticket-back { transform: rotateX(180deg); }
+
+.ticket:hover .ticket-card { transform: rotateX(-12deg); }
+.ticket.turn .ticket-card { transform: rotateX(360deg); }
+.ticket.turn:hover .ticket-card { transform: rotateX(348deg); }
+
+.tk-quote { font-family: "Crimson Text", serif; font-weight: 700; font-size: 52.6px; }
+.tk-sub { font-family: "Anonymous Pro", monospace; font-weight: 700; font-size: 20px; }
+.tk-label { font-family: "Anonymous Pro", monospace; font-weight: 700; font-size: 14px; letter-spacing: 2px; fill-opacity: 0.7; }
+.tk-value { font-family: "Wanted Sans", sans-serif; font-weight: 700; font-size: 36.96px; }
+
+/* 트랙 */
+.head { left: calc(1296 * var(--x)); top: calc(388 * var(--y)); font-size: calc(56.4 * var(--x)); font-weight: 800; line-height: calc(54 * var(--y)); letter-spacing: calc(-0.6 * var(--x)); white-space: nowrap; color: var(--paper); }
+.rule { left: calc(1296 * var(--x)); top: calc(444 * var(--y)); width: calc(528 * var(--x)); height: 2px; background-color: rgba(231, 238, 233, 0.8); transform-origin: left; }
+.tracks { left: calc(1296 * var(--x)); top: calc(462 * var(--y)); width: calc(528 * var(--x)); }
+
+.track { position: relative; display: flex; align-items: center; height: calc(68.5 * var(--y)); color: var(--dim); cursor: pointer; transition: opacity 0.8s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(250ms + var(--i) * 170ms); }
+
+.s11:not(.s12) .track { transition-delay: calc(1900ms + var(--i) * 170ms); }
+
+/* 홀수 줄 왼쪽, 짝수 줄 오른쪽 */
+.tracks.is-out .track, body:not(.s11) .track { opacity: 0; transition-duration: 0.35s; transition-delay: 0s; }
+.tracks.is-out .track:nth-child(odd), body:not(.s11) .track:nth-child(odd) { transform: translateX(calc(-64 * var(--x))); }
+.tracks.is-out .track:nth-child(even), body:not(.s11) .track:nth-child(even) { transform: translateX(calc(64 * var(--x))); }
+
+/* 진행선 */
+.track::after { content: ""; position: absolute; left: calc(58 * var(--x)); right: 0; bottom: calc(-2 * var(--y)); height: 2px; background-color: var(--sound); opacity: 0; transform: scaleX(var(--p, 0)); transform-origin: left; transition: opacity 0.3s ease, transform 0.25s linear; }
+body.has-played .track.is-current::after { opacity: 1; }
+
+/* 번호 hover하면 재생 표시 */
+.t-btn { position: relative; align-self: stretch; flex: none; width: calc(58 * var(--x)); padding: 0; border: 0; background: none; font-family: inherit; text-align: left; color: inherit; cursor: pointer; }
+.t-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; border-radius: 4px; }
+.t-no { display: block; font-size: calc(22 * var(--x)); font-weight: 700; font-variant-numeric: tabular-nums; color: rgba(208, 243, 227, 0.72); transition: opacity 0.15s ease, color 0.2s ease; }
+
+.t-btn::before { content: ""; position: absolute; left: calc(9 * var(--x)); top: 50%; border-left: calc(14 * var(--x)) solid var(--mint); border-top: calc(9 * var(--x)) solid transparent; border-bottom: calc(9 * var(--x)) solid transparent; opacity: 0; transform: translateY(-50%) scale(0.7); transition: opacity 0.15s ease, transform 0.2s var(--press); }
+
+.track.is-playing .t-btn::before { width: calc(14 * var(--x)); height: calc(18 * var(--x)); border: 0; border-left: calc(5 * var(--x)) solid var(--sound); border-right: calc(5 * var(--x)) solid var(--sound); }
+.t-btn:hover .t-no, .t-btn:focus-visible .t-no { opacity: 0; }
+.t-btn:hover::before, .t-btn:focus-visible::before { opacity: 1; transform: translateY(-50%) scale(1); }
+.t-btn:active::before { transform: translateY(-50%) scale(0.88); }
+.t-text { flex: 1; display: flex; flex-direction: column; gap: calc(7 * var(--y)); min-width: 0; transition: transform 0.25s var(--press); }
+.t-title { display: flex; align-items: center; gap: calc(14 * var(--x)); }
+.t-name { white-space: nowrap; font-size: calc(30 * var(--x)); font-weight: 800; line-height: calc(36 * var(--y)); letter-spacing: -0.02em; color: var(--mint); transition: color 0.2s ease; }
+.t-meta { display: flex; align-items: center; gap: calc(8 * var(--x)); white-space: nowrap; font-size: max(12px, calc(16.4 * var(--x))); font-weight: 600; line-height: calc(20 * var(--y)); color: var(--dim); }
+
+.t-e { display: inline-flex; justify-content: center; align-items: center; flex: none; width: calc(16.4 * var(--x)); height: calc(16.4 * var(--x)); border-radius: calc(2.5 * var(--x)); background-color: var(--dim); color: var(--bg); font-size: calc(11.4 * var(--x)); font-weight: 800; line-height: 1; text-decoration: none; }
+.t-info { font-variant-numeric: tabular-nums; }
+.t-time { padding-left: calc(16 * var(--x)); font-size: max(12px, calc(18.2 * var(--x))); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--dim); }
+
+@media (hover: hover) and (pointer: fine) {
+  .track:hover .t-no { color: var(--sound); }
+  .track:hover .t-text { transform: translateX(calc(10 * var(--x))); }
+  .t-btn:hover ~ .t-text { transform: none; }
+}
+
+/* 고른 곡 버밀리언 */
+body.has-played .track.is-current .t-no { color: var(--sound); }
+body.has-played .track.is-current .t-name { color: var(--sound); }
+
+/* 재생 막대 세 개 */
+.t-eq { display: none; align-items: flex-end; gap: calc(3 * var(--x)); height: calc(18 * var(--x)); }
+.t-eq i { width: calc(4 * var(--x)); height: 100%; background-color: var(--sound); transform-origin: bottom; animation: eq 0.9s ease-in-out infinite alternate; }
+.t-eq i:nth-child(2) { animation-delay: -0.3s; }
+.t-eq i:nth-child(3) { animation-delay: -0.6s; }
+body.is-playing .track.is-current .t-eq { display: flex; }
+
+@keyframes eq {
+  0% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0.45); }
+}
+
+.more, .prod { top: calc(971 * var(--y)); font-family: "Anonymous Pro", monospace; font-size: calc(15 * var(--x)); line-height: calc(16 * var(--y)); white-space: nowrap; color: rgba(208, 243, 227, 0.66); }
+.more { left: calc(1296 * var(--x)); }
+.prod { right: calc(96 * var(--x)); }
+
+/* 오른쪽 칸은 제목 다음에 */
+.s11 .ticket { animation: slide-in 1s var(--calm) 1.6s backwards; }
+.s11 .head { animation: fade-up 0.8s var(--calm) 1.8s backwards; }
+.s11 .rule { animation: rule-in 0.9s var(--calm) 1.9s backwards; }
+.s11 .more, .s11 .prod { animation: fade-up 0.8s var(--calm) 3s backwards; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(calc(48 * var(--x))); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(calc(16 * var(--y))); }
+}
+
+@keyframes rule-in {
+  from { transform: scaleX(0); }
+}
+
+/* 노이즈 */
+.noise { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px; opacity: 0.075; pointer-events: none; }
+
+/* 움직임 줄이기 설정이면 멈춤 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

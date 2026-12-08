@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daslb3n Listening Party</title>
+
+  <!-- 티켓 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Crimson+Text:wght@700&display=swap" />
+
+  <link rel="stylesheet" href="./style/reset.css" />
+  <link rel="stylesheet" href="./style/style.css" />
+  <link rel="stylesheet" href="./style/intro.css" />
+  <link rel="stylesheet" href="./style/back.css" />
+
+  <!-- 지도 MapLibre -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+
+  <!-- jQuery 다음에 내 스크립트 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="./js/script.js" defer></script>
+  <script src="./js/back.js" defer></script>
+</head>
+<body>
+  <!-- 쉼표, 제목 글자 14개 use로 꺼내 씀 -->
+  <svg class="ink" aria-hidden="true">
+    <defs>
+      <path id="comma" transform="translate(-190.386 -96.8066)" d="M190.386 96.8066C254.924 96.8066 300.1 121.008 300.1 158.118V242.017C300.1 244.114 298.971 245.244 296.873 245.244H219.428C217.331 245.244 216.201 244.114 216.201 242.017V145.21H245.243C240.403 129.076 217.815 122.622 190.386 122.622V96.8066Z" />
+      <linearGradient id="head-ink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F0603F" /><stop offset=".5" stop-color="#D2452B" /><stop offset="1" stop-color="#96291B" />
+      </linearGradient>
+      <linearGradient id="party-ink" x1="0" y1="0" x2="0" y2="1"><stop offset=".22" stop-color="#E7EEE9" /><stop offset="1" stop-color="#B3E8CF" /></linearGradient>
+      <linearGradient id="lamp-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8055" /><stop offset="1" stop-color="#FE5E42" /></linearGradient>
+      <radialGradient id="lamp-glow"><stop offset=".45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+      <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5" />
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -.75" />
+      </filter>
+        <g id="l0"><path d="M53.0287 159.375H132V204H0V123.216H53.0287V159.375Z"/><path d="M53.0287 119.952H0V0H53.0287V119.952Z"/></g>
+        <g id="l1"><path d="M138 0H270V41.82H233.7V119.952H174.3V41.82H138V0ZM174.3 123.216H233.7V162.18H270V204H138V162.18H174.3V123.216Z"/></g>
+        <g id="l2"><path d="M472.092 123.216C474.625 129.296 475.927 135.889 476 142.994C475.922 156.076 471.999 167.15 464.229 176.217C456.459 185.284 445.347 192.181 430.895 196.909C416.521 201.636 399.232 204 379.03 204C358.284 204 340.18 201.442 324.718 196.326C309.333 191.21 297.368 183.341 288.821 172.72C280.351 162.035 276.078 148.37 276 131.726H337.538C337.927 137.813 339.753 142.93 343.017 147.074C346.28 151.219 350.864 154.36 356.769 156.497C362.752 158.635 369.862 159.702 378.098 159.703C385.013 159.703 390.802 158.991 395.464 157.566C400.126 156.141 403.662 154.165 406.07 151.64C408.479 149.114 409.722 146.232 409.8 142.994C409.722 139.951 408.518 137.295 406.187 135.029C403.933 132.697 400.204 130.625 394.998 128.812C389.792 126.934 382.76 125.185 373.902 123.566L371.956 123.216H472.092Z"/><path d="M378.564 0C397.834 3.41653e-05 414.501 2.68758 428.564 8.06278C442.628 13.438 453.467 21.0155 461.082 30.7944C468.774 40.5086 472.659 51.8742 472.737 64.8911H410.732C410.111 58.4151 407.196 53.3636 401.991 49.737C396.862 46.1104 389.054 44.2975 378.564 44.2975C371.882 44.2975 366.404 44.9775 362.13 46.3375C357.935 47.6327 354.827 49.4133 352.807 51.6797C350.787 53.9464 349.738 56.5374 349.66 59.4517C349.505 61.8477 350.01 64.0169 351.175 65.9597C352.418 67.8378 354.36 69.5541 357.002 71.1083C359.644 72.5979 363.025 73.9579 367.143 75.1883C371.261 76.4188 376.156 77.52 381.828 78.4914L401.408 81.9889C414.617 84.3203 425.923 87.3966 435.324 91.2175C444.726 95.0384 452.418 99.5389 458.401 104.72C463.736 109.282 467.803 114.36 470.605 119.952H353.801L350.126 119.291C328.992 115.47 312.325 109.092 300.126 100.154C288.005 91.1525 281.983 78.88 282.061 63.3372C281.983 50.7086 286.023 39.6664 294.182 30.2111C302.418 20.6912 313.801 13.276 328.331 7.96556C342.938 2.65509 359.683 0 378.564 0Z"/></g>
+        <g id="l3"><path d="M614.095 204H551.905V123.216H614.095V204Z"/><path d="M684 44.625H614.095V119.952H551.905V44.625H482V0H684V44.625Z"/></g>
+        <g id="l4"><path d="M862.629 124.312H758.558V159.375H871.507V204H690V123.216H862.629V124.312Z"/><path d="M872 44.625H758.558V79.6875H862.629V119.952H690V0H872V44.625Z"/></g>
+        <g id="l5"><path d="M958.953 204H878V123.216H958.953V204Z"/><path d="M1136 204H1068.44L987.235 123.216H1136V204Z"/><path d="M1052.72 106.781H1055.05V0H1136V119.952H983.953L960.7 96.8203H958.953V119.952H878V0H946.723L1052.72 106.781Z"/></g>
+        <g id="i0"><path d="M64 248H236V298.02H188.7V391.472H111.3V298.02H64V248ZM111.3 395.376H188.7V441.98H236V492H64V441.98H111.3V395.376Z"/></g>
+        <g id="i1"><path d="M318.05 492H244V395.376H318.05V492Z"/><path d="M480 492H418.203L343.92 395.376H480V492Z"/><path d="M403.819 375.719H405.95V248H480V391.472H340.918L319.648 363.805H318.05V391.472H244V248H306.862L403.819 375.719Z"/></g>
+        <g id="i2"><path d="M743.843 395.376C742.899 414.314 737.674 430.711 728.166 444.569C717.699 459.877 703.24 471.628 684.79 479.823C666.428 487.941 645.361 492 621.589 492C595.066 492 571.781 487.091 551.734 477.272C531.687 467.454 516.031 453.459 504.765 435.291C497.48 423.448 492.569 410.143 490.033 395.376H567.187C568.121 398.866 569.268 402.159 570.628 405.255C574.974 415.151 581.45 422.727 590.054 427.984C598.658 433.242 609.347 435.87 622.12 435.87C633.386 435.87 642.745 434.44 650.196 431.579C657.735 428.719 663.368 424.66 667.094 419.403C670.615 414.434 672.471 408.635 672.664 402.008H623.185V395.376H743.843Z"/><path d="M621.056 248C637.2 248 652.191 250.01 666.029 254.03C679.955 257.973 692.241 263.617 702.886 270.962C713.619 278.229 722.268 286.85 728.832 296.823C735.396 306.796 739.387 317.737 740.806 329.643H666.029C664.875 325.545 663.057 321.95 660.573 318.857C658.09 315.688 654.986 313.02 651.26 310.856C647.623 308.614 643.365 306.951 638.487 305.869C633.697 304.709 628.419 304.13 622.653 304.13C610.234 304.13 599.634 306.719 590.852 311.899C582.159 317.079 575.506 324.54 570.894 334.282C566.37 344.023 564.108 355.774 564.108 369.536C564.108 377.507 564.823 384.82 566.249 391.472H489.422C488.475 384.761 488 377.759 488 370.464C488 350.827 491.415 333.431 498.245 318.278C505.164 303.124 514.745 290.329 526.986 279.892C539.227 269.377 553.375 261.452 569.431 256.118C585.486 250.706 602.694 248 621.056 248Z"/><path d="M744 389.019C744 389.841 743.99 390.659 743.974 391.472H623.185V356.083H744V389.019Z"/></g>
+        <g id="p0"><path d="M201.557 111.944C195.093 115.716 187.679 118.922 179.316 121.559C162.882 126.769 143.678 129.375 121.704 129.375H78.3189V184H0V111.944H201.557Z"/><path fill-rule="evenodd" d="M124.521 0C145.932 0 164.666 2.69531 180.725 8.08594C196.783 13.4765 209.272 21.0534 218.193 30.8164C227.114 40.5794 231.575 51.9896 231.575 65.0469C231.575 78.224 226.973 89.6341 217.77 99.2773C214.529 102.708 210.816 105.857 206.636 108.727H0V0H124.521ZM78.3189 90.5625H105.928C115.13 90.5625 122.971 89.5442 129.451 87.5078C136.024 85.4115 141.049 82.4466 144.523 78.6133C148.092 74.7799 149.876 70.2578 149.876 65.0469C149.876 59.776 148.092 55.2838 144.523 51.5703C141.157 47.9147 136.337 45.1024 130.063 43.1332L128.839 42.7575C122.48 40.8464 114.843 39.8906 105.928 39.8906H78.3189V90.5625Z"/></g>
+        <g id="p1"><path d="M477.246 184H401.733L386.839 148.781H301.845L286.952 184H211.438L244.756 111.944H443.929L477.246 184Z"/><path d="M442.441 108.727H369.9L345.349 50.6719H343.335L318.785 108.727H246.243L296.517 0H392.167L442.441 108.727Z"/></g>
+        <g id="p2"><path d="M654.449 111.944C651.199 113.196 647.768 114.346 644.161 115.395L705.802 184H616.286L562.995 123.266H534.477V184H452.076V111.944H654.449Z"/><path fill-rule="evenodd" d="M583.088 0C605.615 0 625.326 2.48572 642.222 7.45703C659.117 12.4284 672.258 19.586 681.644 28.9297C691.03 38.2734 695.723 49.474 695.723 62.5312C695.723 75.7083 690.882 86.819 681.2 95.8633C675.951 100.817 669.529 105.103 661.939 108.727H452.076V0H583.088ZM534.477 84.4531H563.525C573.208 84.4531 581.458 83.7344 588.276 82.2969C595.192 80.7995 600.478 78.4336 604.133 75.1992C607.888 71.9648 609.766 67.7422 609.766 62.5312C609.766 57.2604 607.888 52.9779 604.133 49.6836C600.478 46.3294 595.192 43.8737 588.276 42.3164C581.458 40.6992 573.208 39.8906 563.525 39.8906H534.477V84.4531Z"/></g>
+        <g id="p3"><path d="M834.931 184H759.917V111.944H834.931V184Z"/><path d="M919.253 40.25H834.931V108.727H759.917V40.25H675.596V0H919.253V40.25Z"/></g>
+        <g id="p4"><path d="M1072.89 126.141V184H997.196V126.141L985.59 111.944H1084.49L1072.89 126.141Z"/><path d="M1033.94 74.75H1036.14L1090.99 0H1176L1087.12 108.727H982.961L894.082 0H979.096L1033.94 74.75Z"/></g>
+    </defs>
+  </svg>
+
+  <!-- 도입 -->
+  <div class="intro">
+    <div class="stage">
+      <div class="cam">
+        <div class="core">
+          <div class="bloom" aria-hidden="true"></div>
+          <div class="bloom info" aria-hidden="true"></div>
+          <div class="shape">
+            <!-- 버튼 -->
+            <div class="lay lay-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4c.6-.4.6-1.4 0-1.8L8.6 3.7C7.9 3.3 7 3.8 7 4.6Z" /></svg>Listen loud</div>
+            <!-- 플레이어 -->
+            <div class="lay lay-player" aria-hidden="true">
+              <div class="cover"><svg viewBox="0 0 319.303 216"><use href="#comma" transform="translate(159.951 0) scale(-1.45516 1.45516)" /><use href="#comma" transform="translate(159.351 0) scale(1.45516)" /></svg></div>
+              <div class="tt"><b>$4 U</b><span>Unreleased, by Daslb3n</span></div>
+              <div class="bar"><i></i></div>
+              <div class="tm"><span><i class="was">0:00</i><i class="now">0:21</i></span><span><i class="was">-0:30</i><i class="now">-0:09</i></span></div>
+              <div class="ctl">
+                <svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5.6v12.8L9.6 12z" /></svg>
+                <span class="pp"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4c.6-.4.6-1.4 0-1.8L8.6 3.7C7.9 3.3 7 3.8 7 4.6Z" /></svg><svg class="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.6" height="16" rx="1.2" /><rect x="13.9" y="4" width="4.6" height="16" rx="1.2" /></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5.6v12.8L14.4 12z" /></svg>
+              </div>
+            </div>
+            <!-- 장소 검색 -->
+            <div class="lay lay-search" aria-hidden="true">
+              <div class="in"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 20 20" /></svg><span class="q"><i>교</i><i>집</i><i>합</i></span><i class="caret"></i><span class="ph">Where to?</span></div>
+              <ul>
+                <li>교집합 Gyojiphap<small>서울 마포구 독막로 14 상록수빌딩 지하 1층</small></li>
+                <li>2·6호선 합정역 7번 출구<small>도보 3분</small></li>
+                <li>Invitation<small>ikmc554@mju.ac.kr</small></li>
+              </ul>
+            </div>
+          </div>
+          <button class="go" type="button" aria-label="Listen loud, 누르면 포스터가 열림"></button>
+          <i class="pointer" aria-hidden="true"><svg viewBox="0 0 30 40"><path d="M2 2v30l8-7.5 5.5 12 5-2.2-5.4-11.8H26z" /></svg></i>
+        </div>
+        <!-- 헤드셋 -->
+        <svg class="headset" viewBox="0 0 319.303 216" fill="url(#head-ink)" aria-hidden="true"><use href="#comma" transform="translate(159.951 0) scale(-1.45516 1.45516)" /><use href="#comma" transform="translate(159.351 0) scale(1.45516)" /></svg>
+      </div>
+    </div>
+    <div class="noise" aria-hidden="true"></div>
+  </div>
+
+  <!-- 들린 모서리 -->
+  <button class="flip-corner" type="button" aria-label="뒷면 보기 (상세 안내)"></button>
+
+  <div class="sheet-card">
+    <!-- 앞면 -->
+    <main class="poster">
+      <div class="stage">
+        <div class="floor" aria-hidden="true"></div>
+        <div class="aura" aria-hidden="true"></div>
+
+        <!-- 쉼표는 js에서 for로 -->
+        <div class="field" aria-hidden="true"></div>
+
+        <!-- 헤드셋 -->
+        <div class="halo" aria-hidden="true"></div>
+        <div class="ripples" aria-hidden="true"></div>
+        <svg class="headset glow" viewBox="0 0 319.303 216" fill="#F0502F" aria-hidden="true"><use href="#comma" transform="translate(159.951 0) scale(-1.45516 1.45516)" /><use href="#comma" transform="translate(159.351 0) scale(1.45516)" /></svg>
+        <svg class="headset" viewBox="0 0 319.303 216" fill="url(#head-ink)" aria-hidden="true"><use href="#comma" transform="translate(159.951 0) scale(-1.45516 1.45516)" /><use href="#comma" transform="translate(159.351 0) scale(1.45516)" /></svg>
+
+        <!-- 제목 -->
+        <h1 class="title">
+          <svg class="art" viewBox="0 0 1920 1080" role="img" aria-label="Daslb3n Listening Party">
+            <defs>
+              <mask id="name-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="400"><rect width="1920" height="400" fill="#fff" /><text class="name" x="83.53" y="273.065" fill="#000">Daslb3n</text></mask>
+              <mask id="lamp" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="400"><circle class="lamp-dot" cx="-999" cy="200" r="226.7" fill="url(#lamp-glow)" /></mask>
+              <!-- 칼선 -->
+              <mask id="cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+                <rect width="1920" height="1080" fill="#fff" />
+                <g fill="#000">
+          <g class="knife"><rect class="blade" x="0" y="436.57" width="1162.00" height="12"/></g>
+          <g class="knife"><rect class="blade" x="0" y="683.88" width="755.90" height="12"/></g>
+          <g class="knife"><rect class="blade" x="0" y="911.82" width="1162.00" height="12"/></g>
+          <rect transform="translate(44.590 319.005) scale(0.94262)" x="612.00" y="392.00" width="64.00" height="14.00"/>
+          <rect transform="translate(96.000 818.776) scale(0.89796)" x="78.00" y="109.00" width="127.00" height="19.00"/>
+          <rect transform="translate(115.790 333.065) scale(0.90054)" x="538.57" y="-5.00" width="13.33" height="120.00"/>
+          <rect transform="translate(115.790 333.065) scale(0.90054)" x="614.10" y="-5.00" width="13.33" height="120.00"/>
+          <rect transform="translate(122.387 333.065) scale(0.90054)" x="758.56" y="-5.00" width="13.33" height="214.00"/>
+          <rect transform="translate(128.984 333.065) scale(0.90054)" x="958.95" y="-5.00" width="13.33" height="214.00"/>
+          <rect transform="translate(128.984 333.065) scale(0.90054)" x="1041.67" y="-5.00" width="13.33" height="214.00"/>
+          <rect transform="translate(40.131 319.005) scale(0.94262)" x="318.05" y="243.00" width="12.73" height="254.00"/>
+          <rect transform="translate(40.131 319.005) scale(0.94262)" x="393.22" y="243.00" width="12.73" height="254.00"/>
+          <rect transform="translate(96.000 818.776) scale(0.89796)" x="78.32" y="-5.00" width="13.36" height="194.00"/>
+          <rect transform="translate(96.000 818.776) scale(0.89796)" x="337.62" y="-5.00" width="13.36" height="55.66"/>
+          <rect transform="translate(96.000 818.776) scale(0.89796)" x="534.48" y="-5.00" width="13.36" height="194.00"/>
+          <rect transform="translate(96.000 818.776) scale(0.89796)" x="746.54" y="-5.00" width="13.36" height="110.00"/>
+          <rect transform="translate(96.000 818.776) scale(0.89796)" x="834.90" y="-5.00" width="13.36" height="110.00"/>
+                </g>
+              </mask>
+              <mask id="ko-a" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="#fff" /><use href="#p2" transform="translate(96.000 818.776) scale(0.89796)" fill="#000" stroke="#000" stroke-width="26.73" stroke-linejoin="miter" stroke-miterlimit="3"/></mask>
+              <mask id="ko-t" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="#fff" /><use href="#p2" transform="translate(96.000 818.776) scale(0.89796)" fill="#000" stroke="#000" stroke-width="26.73" stroke-linejoin="miter" stroke-miterlimit="3"/><use href="#p4" transform="translate(96.000 818.776) scale(0.89796)" fill="#000" stroke="#000" stroke-width="26.73" stroke-linejoin="miter" stroke-miterlimit="3"/></mask>
+              <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="250" width="1300" height="830" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation="3" />
+                <feComponentTransfer><feFuncA type="linear" slope="8" intercept="-3.5" /></feComponentTransfer>
+              </filter>
+            </defs>
+
+            <g mask="url(#name-cut)"><text class="name name-line" x="83.53" y="273.065">Daslb3n</text></g>
+            <g mask="url(#lamp)"><text class="name name-fill" x="83.53" y="273.065" fill="url(#lamp-ink)">Daslb3n</text></g>
+
+            <g class="rows" filter="url(#soft)">
+              <rect class="hit" x="96" y="333" width="1056" height="651" />
+              <g class="row row-1">
+          <g class="ch"><g mask="url(#cuts)"><use href="#l0" transform="translate(96.000 333.065) scale(0.90054)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#l1" transform="translate(102.597 333.065) scale(0.90054)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#l2" transform="translate(109.193 333.065) scale(0.90054)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#l3" transform="translate(115.790 333.065) scale(0.90054)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#l4" transform="translate(122.387 333.065) scale(0.90054)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#l5" transform="translate(128.984 333.065) scale(0.90054)" /></g></g>
+              </g>
+              <g class="row row-2">
+          <g class="ch"><g mask="url(#cuts)"><use href="#i0" transform="translate(35.672 319.005) scale(0.94262)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#i1" transform="translate(40.131 319.005) scale(0.94262)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#i2" transform="translate(44.590 319.005) scale(0.94262)" /></g></g>
+              </g>
+              <g class="row row-3" fill="url(#party-ink)">
+          <g class="ch"><g mask="url(#cuts)"><use href="#p0" transform="translate(96.000 818.776) scale(0.89796)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><g mask="url(#ko-a)"><use href="#p1" transform="translate(96.000 818.776) scale(0.89796)" /></g></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#p2" transform="translate(96.000 818.776) scale(0.89796)" /></g></g>
+          <g class="ch"><g mask="url(#cuts)"><g mask="url(#ko-t)"><use href="#p3" transform="translate(96.000 818.776) scale(0.89796)" /></g></g></g>
+          <g class="ch"><g mask="url(#cuts)"><use href="#p4" transform="translate(96.000 818.776) scale(0.89796)" /></g></g>
+              </g>
+            </g>
+          </svg>
+        </h1>
+
+        <!-- 티켓 -->
+        <button class="ticket" type="button" aria-label="티켓. Why Do U Do it? morning listening session for someone. WHEN 12.09 (수) 10:30 AM, WHERE Hapjeong">
+          <span class="ticket-card">
+            <svg class="ticket-front" viewBox="0 0 528 268" aria-hidden="true">
+              <defs>
+                <clipPath id="tk-cut"><path d="M16 0H446A10 10 0 0 0 466 0H512A16 16 0 0 1 528 16V252A16 16 0 0 1 512 268H466A10 10 0 0 0 446 268H16A16 16 0 0 1 0 252V16A16 16 0 0 1 16 0Z" /></clipPath>
+                <mask id="tk-holes" maskUnits="userSpaceOnUse" x="-10" y="-10" width="548" height="288"><rect x="-10" y="-10" width="548" height="288" fill="#fff" /><g fill="#000"><circle cx="456" cy="26.0" r="2"/><circle cx="456" cy="35.0" r="2"/><circle cx="456" cy="44.0" r="2"/><circle cx="456" cy="53.0" r="2"/><circle cx="456" cy="62.0" r="2"/><circle cx="456" cy="71.0" r="2"/><circle cx="456" cy="80.0" r="2"/><circle cx="456" cy="89.0" r="2"/><circle cx="456" cy="98.0" r="2"/><circle cx="456" cy="107.0" r="2"/><circle cx="456" cy="116.0" r="2"/><circle cx="456" cy="125.0" r="2"/><circle cx="456" cy="134.0" r="2"/><circle cx="456" cy="143.0" r="2"/><circle cx="456" cy="152.0" r="2"/><circle cx="456" cy="161.0" r="2"/><circle cx="456" cy="170.0" r="2"/><circle cx="456" cy="179.0" r="2"/><circle cx="456" cy="188.0" r="2"/><circle cx="456" cy="197.0" r="2"/><circle cx="456" cy="206.0" r="2"/><circle cx="456" cy="215.0" r="2"/><circle cx="456" cy="224.0" r="2"/><circle cx="456" cy="233.0" r="2"/><circle cx="456" cy="242.0" r="2"/></g></mask>
+                <linearGradient id="tk-glow" gradientUnits="userSpaceOnUse" x1="456" x2="126" y1="0" y2="0"><stop offset="0" stop-color="#3DCD9C" stop-opacity=".36" /><stop offset=".45" stop-color="#3DCD9C" stop-opacity=".15" /><stop offset="1" stop-color="#3DCD9C" stop-opacity="0" /></linearGradient>
+                <radialGradient id="tk-hot" gradientUnits="userSpaceOnUse" cx="456" cy="134" r="200"><stop offset="0" stop-color="#8FEBCB" stop-opacity=".18" /><stop offset=".5" stop-color="#3DCD9C" stop-opacity=".07" /><stop offset="1" stop-color="#3DCD9C" stop-opacity="0" /></radialGradient>
+                <linearGradient id="tk-stub" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#57DBAF" /><stop offset="1" stop-color="#2BB489" /></linearGradient>
+                <linearGradient id="tk-edge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C9EBDA" stop-opacity=".46" /><stop offset="1" stop-color="#C9EBDA" stop-opacity=".12" /></linearGradient>
+                <pattern id="tk-commas" patternUnits="userSpaceOnUse" width="38" height="44.667" patternTransform="scale(1 -1)"><use href="#comma" transform="translate(7 6) scale(.22)" fill="#3DCD9C" fill-opacity=".42" /></pattern>
+              </defs>
+              <g clip-path="url(#tk-cut)" mask="url(#tk-holes)">
+                <rect width="528" height="268" fill="#0A1612" />
+                <rect width="456" height="268" fill="url(#tk-glow)" />
+                <rect width="456" height="268" fill="url(#tk-hot)" />
+                <rect x="456" width="72" height="268" fill="url(#tk-stub)" />
+                <rect width="528" height="268" filter="url(#grain)" opacity=".08" />
+              </g>
+              <path d="M16 0H446A10 10 0 0 0 466 0H512A16 16 0 0 1 528 16V252A16 16 0 0 1 512 268H466A10 10 0 0 0 446 268H16A16 16 0 0 1 0 252V16A16 16 0 0 1 16 0Z" fill="none" stroke="url(#tk-edge)" />
+              <g fill="#E7EEE9">
+                <text class="tk-quote" x="23.47" y="58.19">“Why Do U Do it?”</text>
+                <text class="tk-sub" x="24" y="98">morning listening session for someone</text>
+                <rect x="24" y="128.44" width="408" height="1" fill-opacity=".22" />
+                <text class="tk-label" x="24" y="188.93">WHEN</text>
+                <text class="tk-value" x="88" y="188.93">12.09 (수) 10:30 AM</text>
+                <text class="tk-label" x="24" y="235.5">WHERE</text>
+                <text class="tk-value" x="88" y="235.5">Hapjeong</text>
+              </g>
+              <g fill="#06110D" shape-rendering="crispEdges"><rect x="472" y="21.0" width="40" height="3"/><rect x="472" y="27.0" width="40" height="3"/><rect x="472" y="33.0" width="40" height="8"/><rect x="472" y="44.0" width="40" height="3"/><rect x="472" y="55.0" width="40" height="3"/><rect x="472" y="61.0" width="40" height="3"/><rect x="472" y="67.0" width="40" height="8"/><rect x="472" y="83.0" width="40" height="3"/><rect x="472" y="89.0" width="40" height="3"/><rect x="472" y="100.0" width="40" height="8"/><rect x="472" y="111.0" width="40" height="8"/><rect x="472" y="127.0" width="40" height="3"/><rect x="472" y="133.0" width="40" height="8"/><rect x="472" y="144.0" width="40" height="3"/><rect x="472" y="150.0" width="40" height="3"/><rect x="472" y="161.0" width="40" height="3"/><rect x="472" y="172.0" width="40" height="8"/><rect x="472" y="183.0" width="40" height="8"/><rect x="472" y="194.0" width="40" height="8"/><rect x="472" y="205.0" width="40" height="3"/><rect x="472" y="216.0" width="40" height="3"/><rect x="472" y="227.0" width="40" height="3"/><rect x="472" y="233.0" width="40" height="8"/><rect x="472" y="244.0" width="40" height="3"/></g>
+            </svg>
+            <svg class="ticket-back" viewBox="0 0 528 268" aria-hidden="true">
+              <g clip-path="url(#tk-cut)" mask="url(#tk-holes)">
+                <rect width="528" height="268" fill="#0A1612" />
+                <rect width="456" height="268" fill="url(#tk-commas)" />
+                <rect width="456" height="268" fill="url(#tk-hot)" />
+                <rect x="456" width="72" height="268" fill="url(#tk-stub)" />
+                <rect width="528" height="268" filter="url(#grain)" opacity=".08" />
+              </g>
+              <path d="M16 0H446A10 10 0 0 0 466 0H512A16 16 0 0 1 528 16V252A16 16 0 0 1 512 268H466A10 10 0 0 0 446 268H16A16 16 0 0 1 0 252V16A16 16 0 0 1 16 0Z" fill="none" stroke="url(#tk-edge)" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- 트랙 -->
+        <h2 class="head">Track Preview</h2>
+        <div class="rule" aria-hidden="true"></div>
+        <ol class="tracks">
+          <li class="track" style="--i: 0">
+            <button type="button" class="t-btn" aria-pressed="false" aria-label="X factor 재생"><span class="t-no">01</span></button>
+            <span class="t-text">
+              <span class="t-title"><span class="t-name">X factor</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="t-meta"><abbr class="t-e" title="Explicit">E</abbr><span class="t-info">261028 90 C#</span></span>
+            </span>
+            <span class="t-time">00:30</span>
+          </li>
+          <li class="track" style="--i: 1">
+            <button type="button" class="t-btn" aria-pressed="false" aria-label="Longing 2019 재생"><span class="t-no">02</span></button>
+            <span class="t-text">
+              <span class="t-title"><span class="t-name">Longing 2019</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="t-meta"><abbr class="t-e" title="Explicit">E</abbr><span class="t-info">260430 90 B</span></span>
+            </span>
+            <span class="t-time">00:30</span>
+          </li>
+          <li class="track" style="--i: 2">
+            <button type="button" class="t-btn" aria-pressed="false" aria-label="$4 U 재생"><span class="t-no">03</span></button>
+            <span class="t-text">
+              <span class="t-title"><span class="t-name">$4 U</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="t-meta"><abbr class="t-e" title="Explicit">E</abbr><span class="t-info">260807 118 Eb</span></span>
+            </span>
+            <span class="t-time">00:30</span>
+          </li>
+          <li class="track" style="--i: 3">
+            <button type="button" class="t-btn" aria-pressed="false" aria-label="Pause 재생"><span class="t-no">04</span></button>
+            <span class="t-text">
+              <span class="t-title"><span class="t-name">Pause</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="t-meta"><abbr class="t-e" title="Explicit">E</abbr><span class="t-info">261118 159 E</span></span>
+            </span>
+            <span class="t-time">00:30</span>
+          </li>
+          <li class="track" style="--i: 4">
+            <button type="button" class="t-btn" aria-pressed="false" aria-label="Nakano 재생"><span class="t-no">05</span></button>
+            <span class="t-text">
+              <span class="t-title"><span class="t-name">Nakano</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="t-meta"><abbr class="t-e" title="Explicit">E</abbr><span class="t-info">260220 85 G</span></span>
+            </span>
+            <span class="t-time">00:30</span>
+          </li>
+          <li class="track" style="--i: 5">
+            <button type="button" class="t-btn" aria-pressed="false" aria-label="WwW 재생"><span class="t-no">06</span></button>
+            <span class="t-text">
+              <span class="t-title"><span class="t-name">WwW</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="t-meta"><abbr class="t-e" title="Explicit">E</abbr><span class="t-info">261028 91 Bb</span></span>
+            </span>
+            <span class="t-time">00:30</span>
+          </li>
+          <li class="track" style="--i: 6">
+            <button type="button" class="t-btn" aria-pressed="false" aria-label="Pfp 재생"><span class="t-no">07</span></button>
+            <span class="t-text">
+              <span class="t-title"><span class="t-name">Pfp</span><span class="t-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+              <span class="t-meta"><abbr class="t-e" title="Explicit">E</abbr><span class="t-info">260309 149 A</span></span>
+            </span>
+            <span class="t-time">00:30</span>
+          </li>
+        </ol>
+        <audio class="sound" preload="auto"></audio>
+
+        <p class="more">More Songs at the party.</p>
+        <p class="prod">Prod by Daslb3n</p>
+      </div>
+      <div class="noise" aria-hidden="true"></div>
+    </main>
+
+    <!-- 뒷면 -->
+    <section class="sheet-page" aria-label="상세 안내">
+      <div class="stage sheet">
+        <div class="floor" aria-hidden="true"></div>
+        <div class="aura" aria-hidden="true"></div>
+
+        <h2 class="sheet-name">
+          <svg viewBox="0 0 1056 96" role="img" aria-label="Information">
+            <mask id="info-cut" maskUnits="userSpaceOnUse" x="-10" y="-20" width="1076" height="140"><rect x="-10" y="-20" width="1076" height="140" fill="#fff" /><text class="info" x="-4" y="84" fill="#000">Information</text></mask>
+            <mask id="info-lamp" maskUnits="userSpaceOnUse" x="-10" y="-20" width="1076" height="140"><circle class="info-dot" cx="-999" cy="48" r="150" fill="url(#lamp-glow)" /></mask>
+            <g mask="url(#info-cut)"><text class="info info-line" x="-4" y="84">Information</text></g>
+            <g mask="url(#info-lamp)"><text class="info info-fill" x="-4" y="84">Information</text></g>
+          </svg>
+        </h2>
+        <article class="block block-notice">
+          <h3>Notice</h3>
+          <ul>
+            <li class="must">※ 본 공연의 관람은 주최측 초청객만 입장 가능합니다.</li>
+            <li>※ 본 사이트 이외에 티켓거래는 불법입니다.</li>
+            <li>※ 직계가족 외 티켓 대리수령은 허용하지 않습니다.</li>
+            <li>※ 공연을 관람할 본인 명의로 유체크 진행 바랍니다.</li>
+            <li>※ 전석 [비지정석]으로 운영됩니다.</li>
+            <li>※ 본 공연은 만 19세 이상 관람 가능합니다.</li>
+            <li>※ 공연 중 녹음·녹화 및 사진 촬영을 금지합니다.</li>
+          </ul>
+        </article>
+        <article class="block block-schedule">
+          <h3>Schedule</h3>
+          <ul>
+            <li class="must">2026.12.09 (수) 10:30 - 13:30</li>
+            <li>Open 10:30AM / Start  10:30AM</li>
+          </ul>
+        </article>
+        <article class="block block-contact">
+          <h3>Contact</h3>
+          <ul>
+            <li>ikmc554@mju.ac.kr (60231131 김민철)</li>
+            <li>주최 Daslb3n · 주관 Myongji Univ.</li>
+          </ul>
+        </article>
+
+        <!-- 게스트 -->
+        <article class="block block-guests">
+          <h3>Guest</h3>
+          <ol class="seats">
+            <li><button class="seat" type="button" aria-pressed="false" aria-label="Guest 1"><span class="seat-card">
+              <span class="seat-ask"><span class="seat-frame"><img src="img/back/guest/question.webp" alt="" /></span><b class="seat-no">01</b></span>
+              <span class="seat-photo"><span class="seat-frame"><img src="img/back/guest/guest-1.webp" alt="" /></span><b class="seat-no">01</b></span>
+            </span></button></li>
+            <li><button class="seat" type="button" aria-pressed="false" aria-label="Guest 2"><span class="seat-card">
+              <span class="seat-ask"><span class="seat-frame"><img src="img/back/guest/question.webp" alt="" /></span><b class="seat-no">02</b></span>
+              <span class="seat-photo"><span class="seat-frame"><img src="img/back/guest/guest-2.webp" alt="" /></span><b class="seat-no">02</b></span>
+            </span></button></li>
+            <li><button class="seat" type="button" aria-pressed="false" aria-label="Guest 3"><span class="seat-card">
+              <span class="seat-ask"><span class="seat-frame"><img src="img/back/guest/question.webp" alt="" /></span><b class="seat-no">03</b></span>
+              <span class="seat-photo"><span class="seat-frame"><img src="img/back/guest/guest-3.webp" alt="" /></span><b class="seat-no">03</b></span>
+            </span></button></li>
+            <li><button class="seat" type="button" aria-pressed="false" aria-label="Guest 4"><span class="seat-card">
+              <span class="seat-ask"><span class="seat-frame"><img src="img/back/guest/question.webp" alt="" /></span><b class="seat-no">04</b></span>
+              <span class="seat-photo"><span class="seat-frame"><img src="img/back/guest/guest-4.webp" alt="" /></span><b class="seat-no">04</b></span>
+            </span></button></li>
+          </ol>
+        </article>
+
+        <!-- 지도 -->
+        <article class="block block-place">
+          <h3>Location</h3>
+          <div class="map">
+            <img src="img/back/map.jpg" alt="" />
+            <div class="map-live" id="place-map" role="img" aria-label="합정역 2·6호선, 7번 출구에서 교집합까지 걷는 길"></div>
+          </div>
+          <p class="credit">© OpenStreetMap contributors · OpenFreeMap · MapLibre</p>
+        </article>
+      </div>
+      <div class="noise" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <svg class="flap-shade" aria-hidden="true">
+    <defs><filter id="flap-blur"><feGaussianBlur stdDeviation="9" /></filter></defs>
+    <polygon fill="rgba(0,0,0,.55)" filter="url(#flap-blur)" />
+  </svg>
+  <div class="flap" aria-hidden="true"><div class="flap-face"></div></div>
+  <svg class="flap-light" aria-hidden="true">
+    <defs>
+      <linearGradient class="grad" id="flap-grad" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#C9EBDA" stop-opacity=".34" />
+        <stop offset=".4" stop-color="#C9EBDA" stop-opacity="0" />
+        <stop offset="1" stop-color="#000" stop-opacity=".45" />
+      </linearGradient>
+    </defs>
+    <polygon fill="url(#flap-grad)" />
+  </svg>
+</body>
+</html>
