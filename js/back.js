@@ -171,7 +171,7 @@ let INK = "#e7eee9";
 let PAPER = "#030906";
 let RED = "#fe5e42";
 let LINE = ["match", ["get", "line"], "2", "#00a84d", "6", "#cd7c2f", "#8c877f"];
-let VIEW = { center: [126.91464, 37.54932], zoom: 16.78, pitch: 46, bearing: -17 };
+let VIEW = { center: [126.91444, 37.54927], zoom: 16.62, pitch: 46, bearing: -17 };
 // 지도 칸 크기가 달라도 같은 범위가 보이게 (칸 너비 648 기준)
 function fit(zoom) {
   return zoom + Math.log2($("#place-map").width() / 648);
@@ -237,7 +237,7 @@ let map = new maplibregl.Map({
       {
         id: "fire-station", type: "symbol", source: "omt", "source-layer": "poi",
         filter: ["in", "119", ["coalesce", ["get", "name:ko"], ["get", "name"], ""]],
-        layout: { "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": 12, "text-anchor": "left", "text-offset": [1, 0] },
+        layout: { "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": 12, "text-anchor": "top", "text-offset": [0, 0.7] },
         paint: { "text-color": INK, "text-halo-color": PAPER, "text-halo-width": 2.5 },
       },
     ],
