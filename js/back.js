@@ -164,13 +164,18 @@ function cornerFrame(now) {
 let VENUE = [126.9148, 37.5485];
 let STATION = [126.9136561, 37.5493558];
 let EXIT7 = [126.913624, 37.5487711];
+let BEND = [126.91422, 37.54866];
 let NAME = ["coalesce", ["get", "name:ko"], ["get", "name"]];
 // 지도 색도 포스터 색으로
 let INK = "#e7eee9";
 let PAPER = "#030906";
 let RED = "#fe5e42";
 let LINE = ["match", ["get", "line"], "2", "#00a84d", "6", "#cd7c2f", "#8c877f"];
-let VIEW = { center: [126.91436, 37.54885], zoom: 16.35, pitch: 46, bearing: -17 };
+let VIEW = { center: [126.91464, 37.54932], zoom: 16.78, pitch: 46, bearing: -17 };
+// 지도 칸 크기가 달라도 같은 범위가 보이게 (칸 너비 648 기준)
+function fit(zoom) {
+  return zoom + Math.log2($("#place-map").width() / 648);
+}
 let LANDMARK_HEIGHT = ["match", ["get", "name"], "메세나폴리스 101동", 120, "메세나폴리스 102동", 135, "메세나폴리스 103동", 120, "메세나폴리스", 24, "성산중학교", 14, 18];
 
 let map = new maplibregl.Map({
@@ -182,7 +187,7 @@ let map = new maplibregl.Map({
       omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
       subway: { type: "geojson", data: "data/subway-hapjeong.geojson" },
       landmarks: { type: "geojson", data: "data/landmarks-hapjeong.geojson" },
-      walk: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [EXIT7, [126.91422, 37.54866], VENUE] } } },
+      walk: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [EXIT7, BEND, VENUE] } } },
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": "#07120e" } },
@@ -232,13 +237,13 @@ let map = new maplibregl.Map({
       {
         id: "fire-station", type: "symbol", source: "omt", "source-layer": "poi",
         filter: ["in", "119", ["coalesce", ["get", "name:ko"], ["get", "name"], ""]],
-        layout: { "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": 12 },
+        layout: { "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": 12, "text-anchor": "left", "text-offset": [1, 0] },
         paint: { "text-color": INK, "text-halo-color": PAPER, "text-halo-width": 2.5 },
       },
     ],
   },
   center: VIEW.center,
-  zoom: VIEW.zoom,
+  zoom: fit(VIEW.zoom),
   pitch: VIEW.pitch,
   bearing: VIEW.bearing,
   attributionControl: false,
@@ -271,7 +276,8 @@ $.getJSON("data/exits-hapjeong.geojson", function (data) {
   if (shown) $(".map-exit").addClass("is-on");
 });
 
-new maplibregl.Marker({ element: $('<div class="map-walk">7번 출구에서 도보 3분</div>')[0], anchor: "right", offset: [-20, 0] }).setLngLat(EXIT7).addTo(map);
+// 걷는 길 중간, 선 아래쪽에
+new maplibregl.Marker({ element: $('<div class="map-walk">7번 출구에서 도보 3분</div>')[0], anchor: "top-right", offset: [-4, 10] }).setLngLat(BEND).addTo(map);
 
 let $pin = marker(
   '<div class="map-pin"><span class="ring"></span>' +
@@ -293,6 +299,12 @@ map.on("load", function () {
   $(".map").first().addClass("is-live");
 });
 
+// 창 크기 바뀌면 다시 맞추기
+$(window).on("resize", function () {
+  map.resize();
+  map.jumpTo({ center: VIEW.center, zoom: fit(VIEW.zoom), pitch: VIEW.pitch, bearing: VIEW.bearing });
+});
+
 // 지도는 처음 한번만 날아 들어옴
 function arrive() {
   if (shown) return;
@@ -300,8 +312,8 @@ function arrive() {
   $(".map").first().addClass("is-shown");
   $(".map-exit").addClass("is-on");
   if (CALM) return;
-  map.jumpTo({ center: STATION, zoom: 14.9, pitch: 0, bearing: 12 });
-  map.flyTo({ center: VIEW.center, zoom: VIEW.zoom, pitch: VIEW.pitch, bearing: VIEW.bearing, duration: 2600, curve: 1.15, essential: true });
+  map.jumpTo({ center: STATION, zoom: fit(14.9), pitch: 0, bearing: 12 });
+  map.flyTo({ center: VIEW.center, zoom: fit(VIEW.zoom), pitch: VIEW.pitch, bearing: VIEW.bearing, duration: 2600, curve: 1.15, essential: true });
 }
 
 copyUnder();

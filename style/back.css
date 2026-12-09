@@ -69,8 +69,8 @@ body { perspective: 2500px; }
 .seat-ask img { object-fit: contain; filter: invert(1) hue-rotate(180deg) saturate(1.8); mix-blend-mode: screen; }
 .seat-photo img { object-fit: cover; mix-blend-mode: multiply; }
 
-.seat-no { display: flex; justify-content: space-between; align-items: center; flex: none; margin-top: calc(12 * var(--y)); font-family: "Anonymous Pro", monospace; font-size: max(11px, calc(15 * var(--x))); font-weight: 700; line-height: calc(16 * var(--y)); }
-.seat-no::after { content: ""; width: calc(11 * var(--x)); height: calc(15 * var(--x)); background: url("../img/comma.svg") center / 100% 100% no-repeat; }
+/* 한 명당 30분 */
+.seat-time { flex: none; margin-top: calc(12 * var(--y)); font-family: "Anonymous Pro", monospace; font-size: max(12px, calc(22 * var(--x))); font-weight: 700; line-height: calc(24 * var(--y)); letter-spacing: calc(-0.4 * var(--x)); text-align: center; white-space: nowrap; }
 
 .seat:hover .seat-card { transform: rotateY(-14deg); }
 .seat.is-open .seat-card { transform: rotateY(-180deg); }
@@ -85,33 +85,33 @@ body { perspective: 2500px; }
 .map.is-live > img { visibility: hidden; }
 
 /* 합정역 */
-.map-station { display: flex; align-items: center; gap: 0.35vh; padding: 0.45vh 0.9vh 0.45vh 0.5vh; border-radius: 999px; background-color: var(--paper); box-shadow: 0 0.4vh 1.2vh rgba(0, 0, 0, 0.45); font-size: max(12px, 1.45vh); font-weight: 900; letter-spacing: -0.02em; color: var(--bg); }
-.map-station i { display: flex; justify-content: center; align-items: center; width: 1.9vh; height: 1.9vh; border-radius: 50%; font-style: normal; font-size: max(10px, 1.15vh); color: #fff; }
+.map-station { display: flex; align-items: center; gap: calc(4.9 * var(--y)); padding: calc(5.9 * var(--y)) calc(11.9 * var(--y)) calc(5.9 * var(--y)) calc(6.5 * var(--y)); border-radius: 999px; background-color: var(--paper); box-shadow: 0 calc(4.3 * var(--y)) calc(13 * var(--y)) rgba(0, 0, 0, 0.45); font-size: max(13px, calc(20 * var(--y))); font-weight: 900; letter-spacing: -0.02em; color: var(--bg); }
+.map-station i { display: flex; justify-content: center; align-items: center; width: calc(25.9 * var(--y)); height: calc(25.9 * var(--y)); border-radius: 50%; font-style: normal; font-size: max(11px, calc(15.7 * var(--y))); color: #fff; }
 .map-station .l2 { background-color: #00a84d; }
 .map-station .l6 { background-color: #cd7c2f; }
-.map-station b { margin-left: 0.3vh; }
+.map-station b { margin-left: calc(3.2 * var(--y)); }
 
 /* 출구 번호, 7번만 버밀리언 */
-.map-exit { display: flex; justify-content: center; align-items: center; width: 1.9vh; height: 1.9vh; border-radius: 50%; background-color: var(--mint); color: var(--bg); font-size: max(9px, 1.1vh); font-weight: 800; transform: scale(0); transition: transform 0.5s var(--press); }
+.map-exit { display: flex; justify-content: center; align-items: center; width: calc(25.9 * var(--y)); height: calc(25.9 * var(--y)); border-radius: 50%; background-color: var(--mint); color: var(--bg); font-size: max(10px, calc(15.1 * var(--y))); font-weight: 800; transform: scale(0); transition: transform 0.5s var(--press); }
 .map-exit.is-on { transform: scale(1); }
-.map-exit.is-main { width: 2.5vh; height: 2.5vh; background-color: var(--sound); font-size: max(11px, 1.4vh); }
-.map-walk { padding: 0.3vh 0.8vh; border-radius: 999px; background-color: var(--sound); color: var(--bg); font-size: max(11px, 1.3vh); font-weight: 800; white-space: nowrap; opacity: 0; transition: opacity 0.6s var(--calm) 1.6s; }
+.map-exit.is-main { width: calc(34.6 * var(--y)); height: calc(34.6 * var(--y)); background-color: var(--sound); font-size: max(12px, calc(19.4 * var(--y))); }
+.map-walk { padding: calc(4.3 * var(--y)) calc(10.8 * var(--y)); border-radius: 999px; background-color: var(--sound); color: var(--bg); font-size: max(12px, calc(17.8 * var(--y))); font-weight: 800; white-space: nowrap; opacity: 0; transition: opacity 0.6s var(--calm) 1.6s; }
 .map.is-shown .map-walk { opacity: 1; }
 
 /* 교집합 핀 */
-.map-pin { position: relative; width: 3vh; height: 4vh; cursor: default; }
-.map-pin svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; filter: drop-shadow(0 0.4vh 0.5vh rgba(0, 0, 0, 0.5)); transform-origin: 50% 100%; transition: transform 0.4s var(--calm); }
+.map-pin { position: relative; width: calc(42.1 * var(--y)); height: calc(56.2 * var(--y)); cursor: default; }
+.map-pin svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; filter: drop-shadow(0 calc(4.3 * var(--y)) calc(5.4 * var(--y)) rgba(0, 0, 0, 0.5)); transform-origin: 50% 100%; transition: transform 0.4s var(--calm); }
 .map-pin path { fill: var(--paper); }
 .map-pin circle { fill: var(--bg); }
 .map-pin.is-open svg { transform: scale(1.15); }
-.map-pin .ring { position: absolute; left: 50%; bottom: -1.4vh; width: 2.8vh; height: 2.8vh; margin-left: -1.4vh; border-radius: 50%; background-color: rgba(254, 94, 66, 0.55); transform: scaleY(0.45); animation: map-ping 2.2s var(--calm) infinite; }
+.map-pin .ring { position: absolute; left: 50%; bottom: calc(-15.1 * var(--y)); width: calc(30.2 * var(--y)); height: calc(30.2 * var(--y)); margin-left: calc(-15.1 * var(--y)); border-radius: 50%; background-color: rgba(254, 94, 66, 0.55); transform: scaleY(0.45); animation: map-ping 2.2s var(--calm) infinite; }
 
 @keyframes map-ping {
   0% { transform: scaleY(0.45) scale(0.4); opacity: 1; }
   100% { transform: scaleY(0.45) scale(2.4); opacity: 0; }
 }
-.map-pin b { position: absolute; left: 50%; top: 100%; margin-top: 0.4vh; font-size: max(13px, 1.8vh); font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; color: var(--paper); text-shadow: 0 0 0.3vh var(--bg), 0 0 0.3vh var(--bg), 0 0 0.6vh var(--bg); transform: translateX(-50%); }
-.map-pin .tip { position: absolute; left: 50%; bottom: 100%; margin-bottom: 0.8vh; padding: 0.6vh 1vh; border-radius: 0.6vh; background-color: var(--paper); color: var(--bg); font-size: max(11px, 1.35vh); font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, 0.6vh); transition: opacity 0.25s var(--ease), transform 0.35s var(--calm); }
+.map-pin b { position: absolute; left: 50%; top: 100%; margin-top: calc(4.3 * var(--y)); font-size: max(14px, calc(24.8 * var(--y))); font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; color: var(--paper); text-shadow: 0 0 calc(3.2 * var(--y)) var(--bg), 0 0 calc(3.2 * var(--y)) var(--bg), 0 0 calc(6.5 * var(--y)) var(--bg); transform: translateX(-50%); }
+.map-pin .tip { position: absolute; left: 50%; bottom: 100%; margin-bottom: calc(8.6 * var(--y)); padding: calc(6.5 * var(--y)) calc(10.8 * var(--y)); border-radius: calc(6.5 * var(--y)); background-color: var(--paper); color: var(--bg); font-size: max(12px, calc(17.3 * var(--y))); font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, calc(6.5 * var(--y))); transition: opacity 0.25s var(--ease), transform 0.35s var(--calm); }
 .map-pin.is-open .tip { opacity: 1; transform: translate(-50%, 0); }
 
 .block-place .credit { margin-top: calc(8 * var(--y)); font-family: "Anonymous Pro", monospace; font-size: max(10px, calc(12 * var(--x))); line-height: calc(16 * var(--y)); text-align: right; color: var(--dim); }
